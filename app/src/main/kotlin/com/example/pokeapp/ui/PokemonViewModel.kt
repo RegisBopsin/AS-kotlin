@@ -99,35 +99,4 @@ class PokemonViewModel(
             erro = null
         )
     }
-    fun pesquisar() {
-
-        if (_uiState.value.lista.isNotEmpty()) {
-            return
-        }
-
-        viewModelScope.launch {
-
-            try {
-
-                val pokemon = repository.buscarPokemonPorNome(
-                    _uiState.value.pesquisa
-                )
-
-                _uiState.value = _uiState.value.copy(
-                    lista = listOf(pokemon),
-                    erro = null
-                )
-
-            } catch (e: Exception) {
-
-                _uiState.value = _uiState.value.copy(
-                    erro = "Pokémon não encontrado."
-                )
-
-            }
-
-        }
-
-    }
-
 }

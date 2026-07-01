@@ -25,8 +25,4 @@ class PokemonRepository {
 
         return resposta.results.map { it.toEntidade() }
     }
-
-    suspend fun buscarPokemonPorNome(nome: String): Pokemon {
-        return api.buscarPokemon(nome.lowercase()).toEntidade()
-    }
 }
